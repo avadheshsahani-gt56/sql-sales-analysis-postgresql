@@ -78,14 +78,7 @@ FROM sales_data);
 SELECT city,SUM(total_sales) AS revenue FROM sales_data
 GROUP BY city
 HAVING SUM(total_sales) > 50000;
---14 Customer Density Analysis
-SELECT s.city, COUNT(DISTINCT c.customer_id) AS customers, SUM(s.quantity) AS products_sold
-FROM sales_data s
-JOIN customer_table c
-ON s.city = c.city
-GROUP BY s.city
-ORDER BY products_sold DESC;
---15. Cities Having Customers But No Sales
+--14. Cities Having Customers But No Sales
 SELECT c.city, COUNT(c.customer_id) AS customers FROM customer_table c
 LEFT JOIN sales_data s
 ON c.city = s.city
